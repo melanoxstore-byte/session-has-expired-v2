@@ -31,7 +31,7 @@ import os
 import sys
 from pathlib import Path
 
-MAX_CHARS = 199
+MAX_CHARS = 200
 
 LINE = "Your session expired while you typed ticket #482 about your session expiring. The login screen saved your password and marked it 'resolved.'"
 
@@ -54,6 +54,10 @@ def problem(line: str):
         return "line is not a single line"
     if len(line) > MAX_CHARS:
         return f"line is {len(line)} characters, over the {MAX_CHARS} limit"
+    try:
+        line.encode("ascii")
+    except UnicodeEncodeError:
+        return "line is not ASCII-only"
     try:
         line.encode("utf-8")
     except UnicodeEncodeError:
